@@ -1,0 +1,113 @@
+<h2 mat-dialog-title>{{ data.isEdit ? 'Edit Product' : 'Create Product' }}</h2>
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" required>
+        @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+          <mat-error>
+            @if (productForm.get('name')?.errors?.['required']) {
+              Name is required
+            }
+            @if (productForm.get('name')?.errors?.['minlength']) {
+              Name must be at least 2 characters
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>SKU</mat-label>
+        <input matInput formControlName="sku" required>
+        @if (productForm.get('sku')?.invalid && productForm.get('sku')?.touched) {
+          <mat-error>SKU is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="3" required></textarea>
+        @if (productForm.get('description')?.invalid && productForm.get('description')?.touched) {
+          <mat-error>Description is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" formControlName="price" step="0.01" required>
+        <span matTextPrefix>$&nbsp;</span>
+        @if (productForm.get('price')?.invalid && productForm.get('price')?.touched) {
+          <mat-error>
+            @if (productForm.get('price')?.errors?.['required']) {
+              Price is required
+            }
+            @if (productForm.get('price')?.errors?.['min']) {
+              Price must be greater than 0
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Quantity</mat-label>
+        <input matInput type="number" formControlName="quantity" required>
+        @if (productForm.get('quantity')?.invalid && productForm.get('quantity')?.touched) {
+          <mat-error>
+            @if (productForm.get('quantity')?.errors?.['required']) {
+              Quantity is required
+            }
+            @if (productForm.get('quantity')?.errors?.['min']) {
+              Quantity must be 0 or greater
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Min Stock Level</mat-label>
+        <input matInput type="number" formControlName="lowStockAlertQuantity" required>
+        @if (productForm.get('lowStockAlertQuantity')?.invalid && productForm.get('lowStockAlertQuantity')?.touched) {
+          <mat-error>Min stock level is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Max Stock Level</mat-label>
+        <input matInput type="number" formControlName="overStockAlertQuantity" required>
+        @if (productForm.get('overStockAlertQuantity')?.invalid && productForm.get('overStockAlertQuantity')?.touched) {
+          <mat-error>Max stock level is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="categoryId" required>
+          @for (category of categories(); track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          }
+        </mat-select>
+        @if (productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched) {
+          <mat-error>Category is required</mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="productForm.invalid || isSubmitting()">
+      {{ data.isEdit ? 'Update' : 'Create' }}
+    </button>
+  </mat-dialog-actions>
+</form>

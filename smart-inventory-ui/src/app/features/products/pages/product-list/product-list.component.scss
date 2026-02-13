@@ -1,0 +1,49 @@
+.product-list-container {
+  padding: 2rem;
+}
+
+mat-card {
+  margin-bottom: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  flex: 1;
+  max-width: 300px;
+}
+
+.filter-field {
+  width: 150px;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+th {
+  font-weight: 600;
+}
+
+.stock-low {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.stock-over {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.stock-normal {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
