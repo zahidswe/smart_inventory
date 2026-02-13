@@ -198,8 +198,8 @@ SmartInventory/
 - Automatic validation via action filter
 
 ### 5. Database ✓
-- Entity Framework Core 8
-- SQL Server support
+- Entity Framework Core 9
+- PostgreSQL support (with Npgsql)
 - Code-first migrations
 - Seed data for development
 

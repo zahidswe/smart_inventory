@@ -4,7 +4,7 @@
 
 Before you begin, ensure you have the following installed:
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [SQL Server](https://www.microsoft.com/sql-server/sql-server-downloads) or SQL Server LocalDB (comes with Visual Studio)
+- [PostgreSQL 12+](https://www.postgresql.org/download/) (running on localhost:5432)
 - [Visual Studio 2022](https://visualstudio.microsoft.com/) or [VS Code](https://code.visualstudio.com/) with C# extension
 
 ## Step 1: Restore NuGet Packages
@@ -17,14 +17,14 @@ dotnet restore
 
 ## Step 2: Update Connection String (Optional)
 
-The default connection string uses SQL Server LocalDB. If you want to use a different SQL Server instance, update the connection string in:
+The default connection string connects to PostgreSQL on localhost. If you want to use a different PostgreSQL instance, update the connection string in:
 
-**File:** `src/SmartInventory.Api/appsettings.json`
+**File:** `src/SmartInventory.Api/appsettings.Development.json`
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=YOUR_SERVER;Database=SmartInventoryDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+    "DefaultConnection": "Host=localhost;Port=5432;Database=smartinventory;Username=postgres;Password=YourPassword"
   }
 }
 ```
@@ -158,7 +158,7 @@ dotnet ef database drop --project ../SmartInventory.Infrastructure --startup-pro
 ## Troubleshooting
 
 ### Problem: "Connection failed" error
-**Solution:** Make sure SQL Server or LocalDB is running. Check your connection string in appsettings.json.
+**Solution:** Make sure PostgreSQL is running on localhost:5432. Check your connection string in appsettings.Development.json.
 
 ### Problem: "Database does not exist" error
 **Solution:** Run `dotnet ef database update` or just start the application in Development mode.
@@ -166,8 +166,8 @@ dotnet ef database drop --project ../SmartInventory.Infrastructure --startup-pro
 ### Problem: Port already in use
 **Solution:** Change the port in `Properties/launchSettings.json` or kill the process using the port.
 
-### Problem: Cannot connect to LocalDB
-**Solution:** Make sure SQL Server LocalDB is installed. Run: `sqllocaldb info` to check available instances.
+### Problem: Cannot connect to PostgreSQL
+**Solution:** Make sure PostgreSQL is running. Check status with `pg_isready` or verify the service is running.
 
 ## Next Steps
 

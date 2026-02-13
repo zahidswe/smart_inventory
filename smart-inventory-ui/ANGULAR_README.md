@@ -113,7 +113,7 @@ Update the API URL in environment files:
 ```typescript
 export const environment = {
   production: false,
-  apiUrl: 'https://localhost:7001/api'
+  apiUrl: 'https://localhost:5001/api'
 };
 ```
 
